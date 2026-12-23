@@ -245,6 +245,7 @@ registry supplies the package. Don't turn them off to get past an install error.
 | `401` or `403` from an organization mirror | The mirror requires sign-in or access | Follow your organization's sign-in and access instructions |
 | Certificate verification error, such as `certificate verify failed` or `UNABLE_TO_GET_ISSUER_CERT` | TLS inspection or a missing trusted certificate | Follow your organization's guidance to trust its root certificate |
 | `hash mismatch` or `EINTEGRITY` | The downloaded file differs from the locked package | Stop and ask the registry or mirror administrator to check the package |
+| `No solution found`, with a line about wheels for `cryptography` or `tiktoken` | The locked version has no wheel for your processor | On an Intel Mac, see [macOS on Intel](#macos-on-intel). On a Windows Arm device, see [Windows on Arm](#windows-on-arm) |
 
 These requests show only the HTTP status, not response headers or credentials.
 `000` or a request error means the registry could not be reached:

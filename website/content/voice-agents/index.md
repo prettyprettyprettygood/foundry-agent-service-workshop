@@ -107,7 +107,9 @@ policies, permissions, and human review apply as in a chat.
 
 You'll need an Azure subscription, the shared workshop setup, and a microphone and
 headphones. With speakers, the agent can hear itself and stop talking. Option 3 also
-needs Chrome or Edge.
+needs Chrome or Edge. The labs' packages don't install on an Intel Mac, so
+[use a Linux or Windows environment](../labs/00-getting-ready/01-prerequisites/index.md#macos-on-intel)
+there.
 
 Options 1 and 3 need a region with voice models. In December 2026, these were Canada
 Central, Central US, East US 2, France Central, South India, Sweden Central, UAE North,

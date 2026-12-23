@@ -16,6 +16,9 @@ you complete the [shared setup](../getting-started/).
 - **A microphone and headphones.** With speakers, the agent can hear itself and stop
   talking.
 - **Chrome or Edge.** Lab 03 needs one of them for its web page.
+- **A computer other than an Intel Mac.** A package that the scripts need has no version
+  for it. Use a Linux or Windows environment instead; see
+  [macOS on Intel](../getting-started/01-prerequisites/#macos-on-intel).
 - **A region with voice models, for Labs 01 and 03.** In December 2026, these were
   Canada Central, Central US, East US 2, France Central, South India, Sweden Central,
   UAE North, and West US 3.
