@@ -693,11 +693,14 @@ def validate_search_region(search_location: str) -> bool:
             if not basic
             else f"Semantic ranker is not available in {search_location}."
         )
+        # Suggest a region that works now, never the one that just failed.
+        example = next((name for name in available_regions if name != target), None)
         print(
             f"{reason} Setup does not choose a different region for you; "
             "no Azure resources were changed.\n"
-            "To place Azure AI Search in another region (for example eastus2) "
-            "while keeping your Foundry region, set WORKSHOP_SEARCH_LOCATION "
+            "To place Azure AI Search in another region"
+            + (f" (for example {example})" if example else "")
+            + " while keeping your Foundry region, set WORKSHOP_SEARCH_LOCATION "
             "and rerun setup:\n"
             "  azd -C setup-foundry env set WORKSHOP_SEARCH_LOCATION <region>"
         )

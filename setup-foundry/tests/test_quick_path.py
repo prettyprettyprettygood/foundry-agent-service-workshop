@@ -4277,6 +4277,34 @@ class SearchRegionTests(unittest.TestCase):
         )
         self.assertIn("eastus2", text)
 
+    def test_search_region_advice_never_suggests_the_failing_region(self):
+        offerings = {
+            "regions": [
+                {
+                    "regionName": "eastus2",
+                    "skus": [],
+                    "features": [{"name": "SemanticSearch"}],
+                },
+                {
+                    "regionName": "eastus",
+                    "skus": [{"sku": {"name": "basic"}}],
+                    "features": [{"name": "SemanticSearch"}],
+                },
+            ]
+        }
+        output = io.StringIO()
+        with (
+            mock.patch.object(shared, "az_rest", return_value=offerings),
+            contextlib.redirect_stdout(output),
+        ):
+            ok = shared.validate_search_region("eastus2")
+
+        self.assertFalse(ok)
+        text = output.getvalue()
+        self.assertIn("Basic tier is not available in eastus2", text)
+        self.assertIn("(for example eastus)", text)
+        self.assertNotIn("for example eastus2", text)
+
     def test_conflicting_existing_search_location_blocks_provisioning(self):
         name_id = shared.quick_name_id(SUBSCRIPTION, "workshop-test", PRINCIPAL_ID)
         group_name = shared.quick_resource_group("workshop-test", PRINCIPAL_ID, name_id)
