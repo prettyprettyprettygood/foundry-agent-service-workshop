@@ -623,3 +623,9 @@ client ID on the inventory server's allowed list. That's low risk, because the
 server still requires the app role that Lab 08 removes. It also leaves your stored
 conversations, including every Lab 07 test request. Foundry deletes them after 60
 days.
+
+[Voice Lab 04](../voice-agent-labs/04-clean-up/) removes your voice agents, the prompt
+agent copy from voice Lab 03.1, and the orders server from voice Lab 01.3 with its
+connection and image. It finds them by your `LAB_ID` and lists them before it deletes
+anything. Voice model deployments stay, because others in the project may use them. The
+lab shows how to delete them yourself.

@@ -1,4 +1,4 @@
-"""Lesson architecture for the standard prompt agent, not the Copilot harness.
+"""Lesson architecture for the standard prompt agent and the voice agents, not the Copilot harness.
 
 Each map draws the same visual language as the hosted lesson figures: three system
 boundaries, icon cards, a numbered request path, and two-way calls where a reply
@@ -37,6 +37,8 @@ ICONS = {
     "tune": '<path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0"/><circle cx="16" cy="6" r="2"/>'
     '<circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
     "trash": '<path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    "mic": '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/>'
+    '<path d="M5 12a7 7 0 0 0 14 0M12 19v3m-4 0h8"/>',
 }
 
 # Column geometry in a 900-unit canvas, matching the hosted lesson figures.
@@ -57,6 +59,7 @@ def edge(source, target, label, kind=None):
 
 # Columns are system boundaries; each card's row keeps related calls aligned.
 # A middle boundary is (label, caption, icon) and is drawn as the runtime.
+# Prompt lessons use their route within the track; voice lessons use the full route.
 MAPS = {
     "01-prompt-agent/index.md": (
         "Lab 01 · Run the model-only prompt agent",
@@ -415,6 +418,376 @@ MAPS = {
             edge((0, 1), (1, 1), "Remove only your connection"),
         ),
         "The right-hand resources aren't cleanup targets. Evaluation results and traces also stay in place.",
+    ),
+    "voice-agents/01-native-speech/index.md": (
+        "Lab 01 · One model that hears, thinks, and talks",
+        ("CALLER", ("VOICE AGENT", "Two roles that share one voice model", "mic"), "MCP SERVERS"),
+        (
+            (
+                None,
+                card("Caller", "Talks, listens, and interrupts", "user"),
+                None,
+            ),
+            (
+                card("Voice model", "gpt-realtime-2.1 · Part 1", "mic"),
+                card("Front desk", "Products, stock, and return rules", "bot", "agent"),
+                card("Orders specialist", "Inline agent (preview) · Part 3", "bot", "agent"),
+            ),
+            (
+                card("Inventory", "Stock · Part 2", "server"),
+                card("Refund policies", "Foundry IQ · Part 2", "book"),
+                card("Orders", "You build it · Part 3", "server", "positive"),
+            ),
+        ),
+        (
+            edge((0, 1), (1, 1), "Talk and listen", "both"),
+            edge((1, 1), (1, 0), "Hear, think, and speak", "both"),
+            edge((1, 1), (2, 0), "Call the inventory tools directly", "both"),
+            edge((1, 1), (2, 1), "Search the return policies directly", "both"),
+            edge((1, 1), (1, 2), "Hand the caller over and back", "both"),
+            edge((1, 2), (2, 2), "Look up one order", "both"),
+        ),
+        "The voice agent calls each server itself, with no app of yours in between. None of them can change an order or issue a refund.",
+    ),
+    "voice-agents/01-native-speech/01-first-call/index.md": (
+        "Lab 01.1 · Talk to a voice agent that has no tools yet",
+        (
+            "CALLER",
+            ("VOICE AGENT", "Instructions and audio settings · no tools", "mic"),
+            "MODEL AND MONITORING",
+        ),
+        (
+            (
+                card("1. Speak", "Ask a question out loud", "mic"),
+                None,
+                card("5. Listen", "Talk over it, and it stops", "chat", "positive"),
+            ),
+            (
+                card("2. Turn-taking", "Half a second of silence ends your turn", "tune"),
+                card("3. Saved instructions", "Short sentences and no lists", "layers", "agent"),
+                None,
+            ),
+            (
+                None,
+                card("4. Voice model", "gpt-realtime-2.1 on your own deployment", "spark"),
+                card("Application Insights", "Timings, not what was said", "activity"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Stream the caller's voice"),
+            edge((1, 0), (1, 1), "Answer when the caller has finished"),
+            edge((1, 1), (2, 1), "Audio in and audio out", "both"),
+            edge((1, 1), (0, 2), "Speak the answer"),
+            edge((1, 1), (2, 2), "Record how long each step took", "trace"),
+        ),
+        "The model hears the caller's voice, not a transcript. The written version is only for you.",
+    ),
+    "voice-agents/01-native-speech/02-connect-the-store/index.md": (
+        "Lab 01.2 · Look something up in the middle of a call",
+        ("CALLER", ("VOICE AGENT", "Calls both servers itself", "mic"), "MCP SERVERS"),
+        (
+            (
+                card("1. Ask", "The crew tee in ink, size medium", "mic"),
+                card("5. Listen", "What's in stock, and where", "check", "positive"),
+            ),
+            (
+                card("2. Voice agent", "Says a few words, then picks a tool", "bot", "agent"),
+                card("3. Project connections", "Address and sign-in for each server", "key"),
+                card("Trace", "Shows how long each lookup took", "activity"),
+            ),
+            (
+                card("4. Inventory", "Search, product, then stock", "server"),
+                card("Refund policies", "Foundry IQ knowledge base", "book"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Ask out loud"),
+            edge((1, 0), (1, 1), "Call a tool", "both"),
+            edge((1, 1), (2, 0), "Three calls, one after another", "both"),
+            edge((1, 1), (2, 1), "Search the return policies", "both"),
+            edge((1, 0), (0, 1), "Answer in one or two sentences"),
+            edge((1, 1), (1, 2), "Record each lookup", "trace"),
+        ),
+        "The caller waits for every lookup. A few words first don't make the answer faster, but the line doesn't go quiet.",
+    ),
+    "voice-agents/01-native-speech/03-orders-specialist/index.md": (
+        "Lab 01.3 · Hand orders to a specialist with its own server",
+        (
+            "CALLER",
+            ("VOICE AGENT", "Two inline agents (preview), one voice model", "mic"),
+            "AZURE CONTAINER APPS",
+        ),
+        (
+            (
+                card("1. Ask", "Can I still send it back?", "mic"),
+                card("5. Listen", "Same voice, no transfer to notice", "check", "positive"),
+            ),
+            (
+                card("2. Front desk", "Products, stock, and return rules", "bot", "agent"),
+                card("3. Orders specialist", "Only handles orders", "bot", "agent"),
+                card("orders-mcp", "Project identity · Inventory.Read", "key"),
+            ),
+            (
+                card("Inventory", "Connected in Part 2", "server"),
+                None,
+                card(
+                    "4. Your orders server",
+                    "One lookup_order call answers it",
+                    "server",
+                    "positive",
+                ),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Ask about an order"),
+            edge((1, 0), (2, 0), "Look up products and stock", "both"),
+            edge((1, 0), (1, 1), "Hand the caller over and back", "both"),
+            edge((1, 1), (1, 2), "Use the project connection", "both"),
+            edge((1, 2), (2, 2), "Call using a project identity token", "both"),
+            edge((1, 1), (0, 1), "Say what was ordered and what's possible"),
+        ),
+        "Only one inline agent is active at a time. The front desk can't call lookup_order, and orders can't search the inventory.",
+    ),
+    "voice-agents/02-cascading/index.md": (
+        "Lab 02 · Speech to text, your own agent, text to speech",
+        ("CALLER", ("ONE TURN OF A CALL", "Each step feeds the next", "layers"), "YOUR OWN AGENT"),
+        (
+            (
+                card("1. Speak", "Azure Speech listens", "mic"),
+                None,
+                card("5. Listen", "An Azure voice that you choose", "chat", "positive"),
+            ),
+            (
+                card("2. Speech to text", "Writes down what the caller said", "list"),
+                card("3. One text model", "The one that your agent already uses", "spark", "agent"),
+                card("4. Text to speech", "Says the answer out loud", "activity"),
+            ),
+            (
+                card(
+                    "Prompt agent path",
+                    "A copy of its instructions, plus the shared Toolbox",
+                    "bot",
+                ),
+                None,
+                card("Hosted agent path", "Your own code, with its two order tools", "cloud"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Stream the caller's voice"),
+            edge((1, 0), (1, 1), "Pass on the text"),
+            edge((1, 1), (2, 0), "Follow the prompt agent's rules", "both"),
+            edge((1, 1), (2, 2), "Run inside the hosted agent", "both"),
+            edge((1, 1), (1, 2), "Pass on the answer"),
+            edge((1, 2), (0, 2), "Play the voice"),
+        ),
+        "On both paths, one model stands between the question and the answer. Your chats keep working as they do now.",
+    ),
+    "voice-agents/02-cascading/01-prompt-agent/index.md": (
+        "Lab 02.1 · A voice agent that starts from your prompt agent",
+        (
+            "CALLER",
+            ("VOICE AGENT", "Your text model between two speech steps", "mic"),
+            "SHARED WITH YOUR CHATS",
+        ),
+        (
+            (
+                card("1. Speak", "Same questions as in the chat", "mic"),
+                None,
+                card("5. Listen", "One or two short sentences", "chat", "positive"),
+            ),
+            (
+                card("2. Speech to text", "Knows the store's product names", "list"),
+                card("3. Your text model", "Same deployment, rules for speech", "bot", "agent"),
+                card("4. Text to speech", "Fills the wait: Let me check that.", "activity"),
+            ),
+            (
+                card("Prompt agent", "Keeps answering chats", "chat"),
+                card("Toolbox", "Stock and policies", "tools"),
+                card("Trace", "Time for each step", "activity"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Stream the caller's voice"),
+            edge((1, 0), (1, 1), "Pass on the text"),
+            edge((1, 1), (2, 1), "Call read-only tools", "both"),
+            edge((1, 1), (1, 2), "Pass on the answer"),
+            edge((1, 2), (0, 2), "Play the voice"),
+            edge((1, 1), (2, 2), "Record each step", "trace"),
+        ),
+        "The voice agent has its own copy of the instructions. It never calls the prompt agent, which would add a second model to wait for.",
+    ),
+    "voice-agents/02-cascading/02-hosted-agent/index.md": (
+        "Lab 02.2 · One container for chats and calls",
+        (
+            "WAYS TO REACH IT",
+            ("HOSTED AGENT", "One container, two protocols", "cloud"),
+            "MODEL AND TOOLS",
+        ),
+        (
+            (
+                card("1. Voice agent", "Turns speech into text and back", "mic"),
+                None,
+                card("Chat", "Works as before", "chat"),
+            ),
+            (
+                card("2. Voice protocol", "Fills silence, stops when interrupted", "activity"),
+                card("3. Shopping assistant", "Your code, with a prompt for calls", "bot", "agent"),
+                card("Responses protocol", "Your code, with the prompt for chats", "browser"),
+            ),
+            (
+                card("Model", "No reasoning on calls", "spark"),
+                card("lookup_order", "Synthetic orders", "database"),
+                card("create_return", "Prepares a preview", "doc"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Exchange text over one open connection", "both"),
+            edge((1, 0), (1, 1), "Answer the caller", "both"),
+            edge((0, 2), (1, 2), "Exchange chat messages", "both"),
+            edge((1, 2), (1, 1), "Answer the customer", "both"),
+            edge((1, 1), (2, 0), "Write the answer", "both"),
+            edge((1, 1), (2, 1), "Look up the order", "both"),
+            edge((1, 1), (2, 2), "Prepare the return", "both"),
+        ),
+        "The voice agent has no model or tools of its own, so your code decides every answer. No sound reaches your container.",
+    ),
+    "voice-agents/03-gpt-live/index.md": (
+        "Lab 03 · GPT-Live talks while your own agent works",
+        (
+            "CALLER",
+            ("THE CALL", "The conversation goes on during the work", "mic"),
+            "YOUR OWN AGENT",
+        ),
+        (
+            (
+                None,
+                card("Caller", "Keeps talking, changes their mind", "user"),
+                None,
+            ),
+            (
+                card("Foundry hands it over", "Prompt agent path", "cloud"),
+                card("GPT-Live", "Listens and talks at the same time", "mic", "agent"),
+                card("Your app hands it over", "Hosted agent path", "browser"),
+            ),
+            (
+                card("Prompt agent", "Stock and policies", "bot"),
+                None,
+                card("Hosted agent", "Orders and returns", "cloud"),
+            ),
+        ),
+        (
+            edge((0, 1), (1, 1), "Talk and listen at the same time", "both"),
+            edge((1, 1), (1, 0), "Ask for help and get the answer", "both"),
+            edge((1, 1), (1, 2), "Ask for help and get the answer", "both"),
+            edge((1, 0), (2, 0), "Send the question, return the answer", "both"),
+            edge((1, 2), (2, 2), "Send the question, return the answer", "both"),
+        ),
+        "GPT-Live never looks anything up. It hands the question over, keeps the conversation going, and passes on the answer.",
+    ),
+    "voice-agents/03-gpt-live/01-prompt-agent/index.md": (
+        "Lab 03.1 · Foundry hands the question to a second agent",
+        (
+            "CALLER",
+            ("VOICE AGENT", "gpt-live-1.2 keeps the conversation going", "mic"),
+            "BACKGROUND WORK",
+        ),
+        (
+            (
+                card("1. Speak", "Ask, then keep talking", "mic"),
+                card("5. Listen", "The answer joins the conversation", "chat", "positive"),
+            ),
+            (
+                card("2. GPT-Live", "Chats, and hands over store questions", "bot", "agent"),
+                card("4. Labeled answer", "What to say now, what to keep in mind", "doc"),
+            ),
+            (
+                card(
+                    "3. Second agent",
+                    "Your prompt agent's model, with little thinking",
+                    "bot",
+                    "agent",
+                ),
+                card("MCP servers", "Inventory and refund policies", "server"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Talk and listen at the same time", "both"),
+            edge((1, 0), (2, 0), "Foundry hands over the question"),
+            edge((2, 0), (2, 1), "Look things up without approval", "both"),
+            edge((2, 0), (1, 1), "Answer in the fixed format"),
+            edge((1, 1), (0, 1), "Say it in GPT-Live's own words"),
+        ),
+        "Foundry only passes on an answer that has the right labels. Your original prompt agent isn't part of the call and doesn't change.",
+    ),
+    "voice-agents/03-gpt-live/02-hosted-agent/index.md": (
+        "Lab 03.2 · Your app hands the question to your hosted agent",
+        (
+            "VOICE AGENT",
+            ("YOUR APP", "On the call, and on your computer", "browser"),
+            "HOSTED AGENT",
+        ),
+        (
+            (
+                card("2. GPT-Live", "Says that it needs help", "bot", "agent"),
+                None,
+                card("6. GPT-Live", "Says it in its own words", "chat", "positive"),
+            ),
+            (
+                card("1. Web page", "Carries the caller's voice both ways", "mic"),
+                card("3. Handoff", "Waits until the question is complete", "layers", "agent"),
+                card("5. Answer", "Passed on sentence by sentence", "doc"),
+            ),
+            (
+                None,
+                card("4. Shopping assistant", "The one that you deployed", "cloud"),
+                card("Order tools", "Look up, preview a return", "database"),
+            ),
+        ),
+        (
+            edge((1, 0), (0, 0), "Stream audio both ways", "both"),
+            edge((0, 0), (1, 1), "Ask the app for help"),
+            edge((1, 1), (2, 1), "Send the question"),
+            edge((2, 1), (2, 2), "Use the order tools", "both"),
+            edge((2, 1), (1, 2), "Stream the answer"),
+            edge((1, 2), (0, 2), "Pass on each sentence"),
+        ),
+        "Foundry can't hand a question to a hosted agent, so your app does. The hosted agent itself doesn't change.",
+    ),
+    "voice-agents/04-clean-up/index.md": (
+        "Lab 04 · Separate your voice resources from shared setup",
+        (
+            "YOURS",
+            ("CLEAN UP", "Read the list before you delete", "trash"),
+            "SHARED · LEAVE IN PLACE",
+        ),
+        (
+            (
+                card("Voice agents", "Names end in your LAB_ID", "mic"),
+                card("Orders server", "With its connection and image", "server"),
+                card("Voice models", "If nobody else uses them", "spark"),
+            ),
+            (
+                card("1. Run the script", "Lists what's yours, waits for DELETE", "trash", "agent"),
+                None,
+                card(
+                    "2. Delete the deployments",
+                    "In the portal, and only if they're yours",
+                    "trash",
+                    "agent",
+                ),
+            ),
+            (
+                card("Your other agents", "Prompt and hosted agents keep working", "bot"),
+                card("Shared tools", "Inventory, policies, and Toolbox", "tools"),
+                card("Project and text model", "Your other agents need these", "cloud"),
+            ),
+        ),
+        (
+            edge((0, 0), (1, 0), "Confirm the list before deletion"),
+            edge((0, 1), (1, 0), "Delete with the same script"),
+            edge((0, 2), (1, 2), "Free the quota that they hold"),
+        ),
+        "The script only looks for names with your LAB_ID, so other people's agents stay. Traces of your calls also stay in place.",
     ),
 }
 MAPS["04-security-and-governance/01-security-in-this-workshop/index.md"] = MAPS[

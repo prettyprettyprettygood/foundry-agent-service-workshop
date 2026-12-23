@@ -18,7 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-from hooks import LESSON_DIAGRAMS, source_path
+from hooks import LESSON_DIAGRAMS, REPOSITORY, source_path
 from manage import build, server
 
 PREFIX = "/foundry-agent-service-workshop/"
@@ -67,6 +67,23 @@ PROMPT_ROUTES = [
         "06-clean-up",
     )
 ]
+VOICE_ROUTES = [
+    "voice-agents/" + route + "/"
+    for route in (
+        "01-native-speech",
+        "01-native-speech/01-first-call",
+        "01-native-speech/02-connect-the-store",
+        "01-native-speech/03-orders-specialist",
+        "02-cascading",
+        "02-cascading/01-prompt-agent",
+        "02-cascading/02-hosted-agent",
+        "03-gpt-live",
+        "03-gpt-live/01-prompt-agent",
+        "03-gpt-live/02-hosted-agent",
+        "04-clean-up",
+    )
+]
+ALL_LESSONS = LESSON_ROUTES + PROMPT_ROUTES + VOICE_ROUTES
 
 
 class Document(HTMLParser):
@@ -87,7 +104,12 @@ class Document(HTMLParser):
 
 def sources():
     paths = [ROOT / "README.md", ROOT / "GLOSSARY.md"]
-    for directory in ("getting-started", "hosted-agent-labs", "prompt-agent-labs"):
+    for directory in (
+        "getting-started",
+        "hosted-agent-labs",
+        "prompt-agent-labs",
+        "voice-agent-labs",
+    ):
         paths += list((ROOT / directory).rglob("README.md"))
     paths += list((ROOT / "docs").rglob("*.md"))
     paths += [path for path in (ROOT / "data/synthetic").rglob("*") if path.is_file()]
@@ -238,13 +260,11 @@ class PreviewAcceptance(unittest.TestCase):
             {path.relative_to(output).as_posix() for path in pages},
             {"index.html", AGENT_GUIDE + "index.html", CONTRIBUTORS + "index.html"}
             | {track + "index.html" for track in TRACK_ROUTES}
-            | {route + "index.html" for route in LESSON_ROUTES + PROMPT_ROUTES},
+            | {route + "index.html" for route in ALL_LESSONS},
         )
         documents = {}
-        published_sources = {
-            source_path(route) + "README.md" for route in LESSON_ROUTES + PROMPT_ROUTES
-        }
-        for route in ["", AGENT_GUIDE, CONTRIBUTORS, *TRACK_ROUTES, *LESSON_ROUTES, *PROMPT_ROUTES]:
+        published_sources = {source_path(route) + "README.md" for route in ALL_LESSONS}
+        for route in ["", AGENT_GUIDE, CONTRIBUTORS, *TRACK_ROUTES, *ALL_LESSONS]:
             with urlopen(self.base + route) as response:
                 content = response.read().decode()
                 document = Document(content)
@@ -260,7 +280,7 @@ class PreviewAcceptance(unittest.TestCase):
                 target = urlsplit(urljoin(url, reference))
                 if target.netloc != urlsplit(self.origin).netloc:
                     self.assertEqual(tag, "a", f"External runtime asset: {reference}")
-                    if target.netloc == "github.com" and "/blob/main/" in target.path:
+                    if reference.startswith(REPOSITORY + "/blob/main/"):
                         relative = unquote(target.path.split("/blob/main/", 1)[1])
                         source = ROOT / relative
                         self.assertTrue(source.is_file(), reference)
@@ -604,6 +624,7 @@ class PreviewAcceptance(unittest.TestCase):
                 "Setting up Foundry",
                 "Your first agent",
                 "prompt agent track",
+                "voice agent track",
             ],
         )
         self.assertEqual(
@@ -616,6 +637,7 @@ class PreviewAcceptance(unittest.TestCase):
                 PREFIX + "labs/00-getting-ready/03-setting-up-foundry/",
                 PREFIX + ROUTES[2],
                 PREFIX + "prompt-agents/",
+                PREFIX + "voice-agents/",
             ],
         )
         expect(actions).to_contain_text("Choose an agent track")
@@ -1796,7 +1818,7 @@ class PreviewAcceptance(unittest.TestCase):
         )
         self.assertEqual(
             cards.locator(".content-badge").all_inner_texts(),
-            ["Available", "Available", "Coming soon"],
+            ["Available", "Available", "Available"],
         )
         links = cards.locator("a")
         self.assertEqual(
@@ -1806,11 +1828,10 @@ class PreviewAcceptance(unittest.TestCase):
         links.nth(1).click()
         expect(self.page).to_have_url(self.base + HOSTED)
         expect(self.page.locator("#core-journey")).to_be_visible()
-        self.visit("voice-agents/")
-        expect(self.page.get_by_role("heading", level=1)).to_have_text(
-            re.compile(r"^Voice experiences\s*coming soon$")
-        )
-        expect(self.page.locator("#core-journey")).to_have_count(0)
+        self.visit()
+        links.nth(2).click()
+        expect(self.page).to_have_url(self.base + "voice-agents/")
+        expect(self.page.locator("#choose-voice-option")).to_be_visible()
         self.page.get_by_role("link", name="Compare learning paths").click()
         expect(self.page).to_have_url(self.base + AGENT_GUIDE)
 
@@ -1969,6 +1990,78 @@ class PreviewAcceptance(unittest.TestCase):
         self.assertTrue(canvas.evaluate("el => el.scrollWidth > el.clientWidth"))
         expect(self.page.locator("article img[src$='knowledge-add.png']")).to_be_visible()
 
+    def test_voice_track_offers_three_options_that_each_end_at_clean_up(self):
+        landing = "voice-agents/"
+        sections = self.page.locator(".home-sections > section")
+        self.visit(HOSTED)
+        hosted_sections = sections.evaluate_all("nodes => nodes.map(node => node.id)")
+        self.visit(landing)
+        self.assertEqual(
+            sections.evaluate_all("nodes => nodes.map(node => node.id)"),
+            ["choose-voice-option", *hosted_sections],
+        )
+        overviews = [route for route in VOICE_ROUTES[:-1] if route.count("/") == 2]
+        cards = self.page.locator("#choose-voice-option .agent-type-grid a")
+        self.assertEqual(
+            cards.evaluate_all("links => links.map(link => new URL(link.href).pathname)"),
+            [PREFIX + route for route in overviews],
+        )
+        hero = self.page.locator(".home-hero")
+        canvas = hero.get_by_role("img", name="Workshop capability canvas")
+        build = self.page.locator("#what-youll-build")
+        overview = build.get_by_role("img", name="Shopping Assistant voice agent architecture")
+        for option in ("Native speech", "Cascading", "GPT-Live"):
+            expect(overview.get_by_text(option, exact=True)).to_have_count(1)
+        for width, scheme in ((1440, "light"), (390, "dark")):
+            with self.subTest(width=width, scheme=scheme):
+                self.page.set_viewport_size({"width": width, "height": 1000})
+                self.page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
+                expect(canvas.locator(".hub-label strong")).to_have_text("Voice agent")
+                expect(canvas.locator(".map-stage-use")).to_contain_text("Playground & call page")
+                expect(canvas.locator(".map-stage-improve")).to_contain_text("Test calls")
+                expect(overview).to_be_visible()
+                self.assert_prompt_diagram_labels_fit(overview)
+                self.assertLessEqual(
+                    self.page.evaluate("document.documentElement.scrollWidth"), width
+                )
+                self.page.screenshot(
+                    path=self.screenshots / f"voice-landing-{scheme}-{width}.png", full_page=True
+                )
+        self.page.emulate_media(color_scheme="light", reduced_motion="no-preference")
+        self.page.set_viewport_size({"width": 1440, "height": 1000})
+        starts = self.page.locator("#core-journey .journey-rail a")
+        self.assertEqual(
+            starts.evaluate_all("links => links.map(link => new URL(link.href).pathname)"),
+            [PREFIX + route for route in (ROUTES[1], *overviews, VOICE_ROUTES[-1])],
+        )
+
+        previous = self.page.locator(".lesson-pager a[rel=prev]")
+        next_lesson = self.page.locator(".lesson-pager a[rel=next]")
+        clean_up = VOICE_ROUTES[-1]
+        for overview_route in overviews:
+            option = [
+                route
+                for route in VOICE_ROUTES
+                if route.startswith(landing + overview_route.split("/")[1])
+            ]
+            with self.subTest(option=overview_route):
+                self.visit(landing)
+                cards.nth(overviews.index(overview_route)).click()
+                for route in option:
+                    expect(self.page).to_have_url(self.base + route)
+                    self.assert_prompt_diagram_labels_fit(self.page.locator("article .prompt-flow"))
+                    if route == overview_route:
+                        self.assertEqual(
+                            previous.evaluate("link => link.href"),
+                            self.base + landing + "#choose-voice-option",
+                        )
+                    next_lesson.click()
+                expect(self.page).to_have_url(self.base + clean_up)
+        self.assert_prompt_diagram_labels_fit(self.page.locator("article .prompt-flow"))
+        expect(next_lesson).to_have_count(0)
+        previous.click()
+        expect(self.page).to_have_url(self.base + landing + "#choose-voice-option")
+
     def test_setup_next_follows_the_chosen_track(self):
         setup = "labs/00-getting-ready/03-setting-up-foundry/"
         next_lesson = self.page.locator(".lesson-pager a[rel=next]")
@@ -1984,6 +2077,12 @@ class PreviewAcceptance(unittest.TestCase):
                 "labs/01-hosted-agent/",
                 "Your first hosted agent",
                 "Custom-code agent labs",
+            ),
+            (
+                "voice-agents/",
+                "voice-agents/#choose-voice-option",
+                "Choose a voice option",
+                "Voice agent labs",
             ),
         ]:
             with self.subTest(track=landing):

@@ -152,7 +152,7 @@ packages. You don't need to do that yet.
 #### macOS on Intel
 
 The `cryptography` version used by the local agent, human-review script,
-latency runner, and memory-deletion script has no Intel macOS wheel. The last
+latency runner, memory-deletion script, and voice labs has no Intel macOS wheel. The last
 release with one has known security vulnerabilities, so the workshop doesn't
 use it. Use a Linux or Windows environment for those steps. Macs with Apple
 silicon are unaffected.
@@ -160,8 +160,9 @@ silicon are unaffected.
 For example, you can [create a GitHub Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)
 for this repository. Check the tools on this page and sign in to Azure in its
 terminal, then do the workshop setup and these steps there so the local `azd`
-settings are available when you need them. Codespaces can incur compute and
-storage charges.
+settings are available when you need them. For the GPT-Live voice labs, open the
+codespace in VS Code on your computer, not in the browser, so that the call page is on
+`127.0.0.1`. Codespaces can incur compute and storage charges.
 
 #### Windows on Arm
 

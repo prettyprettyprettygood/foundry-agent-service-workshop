@@ -9,6 +9,7 @@ watch:
   - getting-started
   - hosted-agent-labs
   - prompt-agent-labs
+  - voice-agent-labs
   - data/synthetic
   - website/overrides
   - website/prompt_architecture.py

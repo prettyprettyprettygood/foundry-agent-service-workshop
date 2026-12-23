@@ -3,7 +3,7 @@
 {% if previous and previous.url == "prompt-agents/" %}
   {% set previous = nav.pages | selectattr("url", "equalto", "labs/00-getting-ready/03-setting-up-foundry/") | first %}
 {% endif %}
-{% if next and next.url == "prompt-agents/" %}
+{% if next and next.url in ("prompt-agents/", "voice-agents/") %}
   {% set next = none %}
 {% endif %}
 {% if previous and not previous.is_homepage and previous.meta.template == "home.html" %}
@@ -12,11 +12,22 @@
 {% if next and next.meta.template == "home.html" %}
   {% set next = next.next_page %}
 {% endif %}
+{% set voice_choice = {"url": "voice-agents/#choose-voice-option", "title": "Choose a voice option"} %}
+{% if page.url.startswith("voice-agents/") %}
+  {# The voice options are alternatives: each one starts at the choice and ends at cleanup. #}
+  {% set option = page.url.split("/")[1] %}
+  {% if previous.url.split("/")[1] != option %}
+    {% set previous = voice_choice %}
+  {% endif %}
+  {% if next and next.url.split("/")[1] != option %}
+    {% set next = nav.pages | selectattr("url", "equalto", "voice-agents/04-clean-up/") | first %}
+  {% endif %}
+{% endif %}
 {% set prompt_next = none %}
 {% if page.url == "labs/00-getting-ready/03-setting-up-foundry/" %}
   {% set prompt_next = nav.pages | selectattr("url", "equalto", "prompt-agents/01-prompt-agent/") | first %}
 {% endif %}
 <nav class="lesson-pager" aria-label="Previous and next lessons">
   {% if previous %}<a rel="prev" href="{{ previous.url | url }}"><small>← Previous</small>{{ previous.title }}</a>{% endif %}
-  {% if next %}<a rel="next" href="{{ next.url | url }}"{% if prompt_next %} data-track-next data-hosted-href="{{ next.url | url }}" data-hosted-title="{{ next.title }}" data-prompt-href="{{ prompt_next.url | url }}" data-prompt-title="{{ prompt_next.title }}"{% endif %}><small>Next →</small><span data-track-title>{{ next.title }}</span></a>{% endif %}
+  {% if next %}<a rel="next" href="{{ next.url | url }}"{% if prompt_next %} data-track-next data-hosted-href="{{ next.url | url }}" data-hosted-title="{{ next.title }}" data-prompt-href="{{ prompt_next.url | url }}" data-prompt-title="{{ prompt_next.title }}" data-voice-href="{{ voice_choice.url | url }}" data-voice-title="{{ voice_choice.title }}"{% endif %}><small>Next →</small><span data-track-title>{{ next.title }}</span></a>{% endif %}
 </nav>

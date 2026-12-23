@@ -1,5 +1,5 @@
 ---
-applyTo: "getting-started/**,hosted-agent-labs/**,prompt-agent-labs/**"
+applyTo: "getting-started/**,hosted-agent-labs/**,prompt-agent-labs/**,voice-agent-labs/**"
 description: "Rules for writing and editing workshop labs so they work for both step-by-step learners and learners using coding agents."
 ---
 

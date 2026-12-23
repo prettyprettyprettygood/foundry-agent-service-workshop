@@ -1,5 +1,5 @@
 site_name: Microsoft Foundry Agent Service Workshop
-site_description: Learn how to build and run agents for business work with Microsoft Foundry Agent Service. Choose a configured or custom-code path using a hands-on retail example.
+site_description: Learn how to build and run agents for business work with Microsoft Foundry Agent Service. Choose a configured, custom-code, or voice path using a hands-on retail example.
 site_url: http://127.0.0.1:8000/foundry-agent-service-workshop/
 repo_url: https://github.com/microsoft-foundry/foundry-agent-service-workshop
 docs_dir: content
@@ -46,7 +46,6 @@ extra:
 not_in_nav: |
   /choose-an-agent/index.md
   /contributors/index.md
-  /voice-agents/index.md
 nav:
   - Home: index.md
   - Getting ready:
@@ -101,3 +100,20 @@ nav:
           - Web chat experience: prompt-agents/05-user-interface/index.md
       - Clean up:
           - Clean up: prompt-agents/06-clean-up/index.md
+  - Voice agent labs:
+      - Voice agent labs: voice-agents/index.md
+      - Native speech:
+          - Native speech: voice-agents/01-native-speech/index.md
+          - Make your first call: voice-agents/01-native-speech/01-first-call/index.md
+          - Connect the store's tools: voice-agents/01-native-speech/02-connect-the-store/index.md
+          - Add an orders specialist: voice-agents/01-native-speech/03-orders-specialist/index.md
+      - Cascading with your own agent:
+          - Cascading with your own agent: voice-agents/02-cascading/index.md
+          - Give your prompt agent a voice: voice-agents/02-cascading/01-prompt-agent/index.md
+          - Give your hosted agent a voice: voice-agents/02-cascading/02-hosted-agent/index.md
+      - GPT-Live with your own agent:
+          - GPT-Live with your own agent: voice-agents/03-gpt-live/index.md
+          - Hand work to your prompt agent: voice-agents/03-gpt-live/01-prompt-agent/index.md
+          - Hand work to your hosted agent: voice-agents/03-gpt-live/02-hosted-agent/index.md
+      - Clean up:
+          - Clean up: voice-agents/04-clean-up/index.md

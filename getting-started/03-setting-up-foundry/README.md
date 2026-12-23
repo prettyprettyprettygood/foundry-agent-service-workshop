@@ -36,7 +36,10 @@ delete later.
 3. **Choose a region.** Pick one where hosted agents, the default models,
    Azure AI Search Basic, Container Apps, and Container Registry are available.
    The setup [checks this for you](#set-up-your-environment) before it creates
-   anything.
+   anything. It doesn't check for the voice models that two of the three voice
+   options need. If you want to try those, pick
+   [a region that has them](../../voice-agent-labs/#before-you-begin), because you
+   can't move your project later.
 
 </div>
 
@@ -649,8 +652,9 @@ state. Confirm when prompted, and don't add `--force`.
 
 ## Next steps
 
-Continue with [Your first agent](../../hosted-agent-labs/01-hosted-agent/) in the hosted track
-or start the [prompt agent track](../../prompt-agent-labs/).
+Continue with [Your first agent](../../hosted-agent-labs/01-hosted-agent/) in the hosted track,
+start the [prompt agent track](../../prompt-agent-labs/), or choose an option in the
+[voice agent track](../../voice-agent-labs/).
 If you want coding-agent help, complete the optional
 [Coding agent setup](../02-coding-agent/) before working through the lab.
 

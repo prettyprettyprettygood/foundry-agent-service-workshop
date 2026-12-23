@@ -65,7 +65,7 @@ tools it calls, what inputs it sends, and when a person needs to step in.</p>
 
 <aside class="agent-guide-voice" data-tone="positive">
   <span class="challenge-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#mic"/></svg></span>
-  <div><h3>When speaking works better</h3><p>For real-time conversations, Foundry offers voice-based prompt agents. In field operations, for example, a technician could ask for a checklist hands-free.</p></div>
+  <div><h3>When speaking works better</h3><p>A voice agent handles real-time conversations with one speech model, or in front of a prompt agent or hosted agent that you already have. In field operations, for example, a technician could ask for a checklist hands-free.</p></div>
   <a href="../voice-agents/">Explore voice experiences <span aria-hidden="true">&rarr;</span></a>
 </aside>
 
@@ -88,7 +88,8 @@ tools it calls, what inputs it sends, and when a person needs to step in.</p>
 ## Try the same use case two ways
 
 The labs use a Shopping Assistant for a fictional retailer so you can compare
-the build paths without changing the business problem.
+the build paths without changing the business problem. The
+[voice labs](../voice-agents/index.md) then let customers talk to either one.
 
 <div class="agent-guide-actions" markdown="0">
   <a class="primary-action" href="../prompt-agents/">Explore the configured-agent labs <span aria-hidden="true">&rarr;</span></a>

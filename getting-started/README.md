@@ -60,7 +60,8 @@ the same; the assistant gets better at helping.
    prepare the project and model you'll use in the labs.
 4. **Choose an agent track.** Start the hosted track at [Your first agent](../hosted-agent-labs/01-hosted-agent/)
    to build and deploy agent code, or take the [prompt agent track](../prompt-agent-labs/)
-   to configure your assistant in Foundry without hosting agent code.
+   to configure your assistant in Foundry without hosting agent code. To let customers
+   talk to the assistant, take the [voice agent track](../voice-agent-labs/).
 
 </div>
 

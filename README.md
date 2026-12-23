@@ -125,12 +125,17 @@ agent from Lab 04. Observability and evaluations are required from Lab 02 onward
 
 For the no-code path, start with [Prompt agent Lab 01](prompt-agent-labs/01-prompt-agent/).
 
+To let customers talk to the assistant, pick one of three options in the
+[voice agent labs](voice-agent-labs/): one speech model, speech around the agent you
+already have, or GPT-Live with your agent working in the background.
+
 ## What's in this repo
 
 ```text
 getting-started/    Shared scenario, prerequisites, coding agent setup, and Foundry setup lesson
 hosted-agent-labs/  One folder per hosted lab: README.md is the lesson, AGENTS.md guides coding agents
 prompt-agent-labs/  Prompt agent track, starting with a tool-free Shopping Assistant
+voice-agent-labs/   Voice agent track: three ways to let customers talk to the Shopping Assistant
 setup-foundry/      One-time Foundry provisioning and the sample services the labs call
 data/synthetic/     Sample customers, orders, products, and return-policy documents
 docs/               Architecture, design decisions, and the security reference

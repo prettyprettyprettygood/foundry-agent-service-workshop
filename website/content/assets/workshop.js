@@ -54,26 +54,30 @@ document.addEventListener("change", (event) => {
 
 // Remember which track the learner chose so shared setup pages lead back to it.
 const TRACK_KEY = "workshop-track";
+const TRACK_SECTIONS = { prompt: "Configured agent labs", voice: "Voice agent labs" };
 {
   const path = window.location.pathname;
-  let track = /\/prompt-agents\//.test(path) ? "prompt"
+  const current = /\/prompt-agents\//.test(path) ? "prompt"
+    : /\/voice-agents\//.test(path) ? "voice"
     : /\/(hosted-agents|labs\/0[1-9][^/]*)\//.test(path) ? "hosted" : null;
+  let track = current;
   try {
-    if (track) localStorage.setItem(TRACK_KEY, track);
+    if (current) localStorage.setItem(TRACK_KEY, current);
     else track = localStorage.getItem(TRACK_KEY);
   } catch { /* Storage is optional; default to the hosted track. */ }
-  if (track === "prompt") {
+  const section = TRACK_SECTIONS[track];
+  if (section) {
     document.querySelectorAll("a[data-track-next]").forEach((link) => {
-      link.href = link.dataset.promptHref;
+      link.href = link.dataset[`${track}Href`];
       const title = link.querySelector("[data-track-title]");
-      if (title) title.textContent = link.dataset.promptTitle;
+      if (title) title.textContent = link.dataset[`${track}Title`];
     });
-    if (!/\/(prompt-agents|hosted-agents|labs\/0[1-9][^/]*)\//.test(path)) {
+    if (!current) {
       document.querySelectorAll('details[data-nav-section="Custom-code agent labs"]').forEach((hosted) => {
-        const prompt = hosted.parentElement.querySelector('details[data-nav-section="Configured agent labs"]');
-        if (prompt && !hosted.querySelector('[aria-current="page"]')) {
+        const chosen = hosted.parentElement.querySelector(`details[data-nav-section="${section}"]`);
+        if (chosen && !hosted.querySelector('[aria-current="page"]')) {
           hosted.open = false;
-          prompt.open = true;
+          chosen.open = true;
         }
       });
     }

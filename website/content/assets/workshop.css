@@ -1616,6 +1616,7 @@ dialog input:focus-visible { border-color: var(--cp-accent); }
 .diagram-caution { --diagram-icon-ink: var(--cp-caution); --diagram-icon-bg: var(--cp-caution-soft); }
 .diagram-card text { text-anchor: start; font-size: 14px; letter-spacing: 0; }
 .diagram-card > rect { stroke-dasharray: none; }
+.diagram-canvas .ui-icon rect { fill: none; stroke: inherit; stroke-dasharray: none; }
 .diagram-card .diagram-subtext { font-size: 11px; }
 .diagram-card .diagram-icon-tile { fill: var(--diagram-icon-bg); stroke: none; }
 .diagram-card .ui-icon { color: var(--diagram-icon-ink); }

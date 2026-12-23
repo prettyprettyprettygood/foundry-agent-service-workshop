@@ -4,7 +4,8 @@ This folder builds the workshop website with MkDocs. It renders the home page an
 every lab and learning subtopic README listed in `mkdocs.yml`. The shared setup
 comes first, then hosted Labs 01–05 build on each other. Lab 06 is a standalone addition after Lab 01, Lab 07 uses
 the Lab 04 memory agent, and Lab 08 is cleanup after the learner finishes the labs
-they plan to run.
+they plan to run. Voice Labs 01–03 are alternatives: learners pick one, then clean up in
+voice Lab 04.
 The complete site can be previewed locally without executing lab code,
 provisioning Azure resources, or deploying anything.
 
@@ -87,8 +88,8 @@ The unrelated MCP-server test suite is not part of this command.
   Markdown export. Never edit or commit this directory.
 - `.build/foundry-agent-service-workshop/`: disposable built output.
 
-The build never rewrites `getting-started/`, `hosted-agent-labs/`, `prompt-agent-labs/`, `docs/`, or the
-root README. Only referenced non-Markdown source assets are copied; the repository
+The build never rewrites `getting-started/`, `hosted-agent-labs/`, `prompt-agent-labs/`,
+`voice-agent-labs/`, `docs/`, or the root README. Only referenced non-Markdown source assets are copied; the repository
 is not copied wholesale.
 Keep required instructions visible. Native `<details>` sections are for optional
 depth; `<details open>` remains open. Lesson maturity is explicit, not inferred
@@ -115,23 +116,26 @@ builds and readers don't need to contact GitHub for avatars.
 The homepage links directly to the labs. The guide at `choose-an-agent/` explains
 business use cases, team roles, and the choice of
 **Configured agents** (Foundry prompt agents) or **Custom-code agents** (Foundry
-hosted agents). Use those reader-facing names for track navigation and retain the
+hosted agents). **Voice experiences** (Foundry voice agents) can put a voice in front of
+either one. Use those reader-facing names for track navigation and retain the
 official terms where learners need to recognize a product feature. These labels
 don't rename the public URLs or the canonical technical lessons.
 
 The `nav` entries in `mkdocs.yml` are the lesson allowlist. A selected
 `labs/00-getting-ready/.../index.md` route reads from `getting-started/`;
 other `labs/.../index.md` routes read from `hosted-agent-labs/`. Prompt lessons
-under `prompt-agents/` read from `prompt-agent-labs/`; the track landing page
-lives in `content/prompt-agents/`. The end-to-end prompt topology uses
-`overrides/diagrams/prompt-solution-architecture.html`. The maps in `prompt_architecture.py`
-are for individual lessons. Leave room for wider system fonts when editing SVG labels;
+under `prompt-agents/` read from `prompt-agent-labs/`, and voice lessons under
+`voice-agents/` read from `voice-agent-labs/`. Each track's landing page lives in `content/`,
+and its end-to-end diagram in `overrides/diagrams/` (`prompt-solution-architecture.html`,
+`voice-solution-architecture.html`). The maps in `prompt_architecture.py`
+are for individual prompt and voice lessons. Leave room for wider system fonts when editing SVG labels;
 the browser checks measure text against its card. Public URLs stay unchanged, and no
 website lesson copy is maintained. Keep parent pages as
 useful overviews and nest their learning subtopics underneath them.
 The sidebar labels a group's parent page **Overview**. Previous/next links follow
-the lesson order, skipping track landing pages. Lab numbering does not establish
-prerequisites.
+the lesson order, skipping track landing pages. Voice options are alternatives, so each
+one starts from the option list and ends at clean-up instead of leading to the next
+option. Lab numbering does not establish prerequisites.
 Every lab has the same expandable section treatment, including labs whose only
 current child is their overview. New subtopics can be added without changing
 that lab's navigation style.

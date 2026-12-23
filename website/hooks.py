@@ -25,9 +25,13 @@ HTML_IMAGE = re.compile(r'(<img\b[^>]*?\bsrc=")([^"]+)(")')
 LESSON_ROOTS = (
     ("labs/00-getting-ready/", "getting-started/"),
     ("prompt-agents/", "prompt-agent-labs/"),
+    ("voice-agents/", "voice-agent-labs/"),
     ("labs/", "hosted-agent-labs/"),
 )
-TRACK_LANDINGS = {"prompt-agent-labs/README.md": "prompt-agents/index.md"}
+TRACK_LANDINGS = {
+    "prompt-agent-labs/README.md": "prompt-agents/index.md",
+    "voice-agent-labs/README.md": "voice-agents/index.md",
+}
 
 
 def source_path(route):
@@ -152,6 +156,8 @@ def on_files(files, config):
         icons = ["compass", "bot", "activity", "tools", "memory", "shield", "chat", "spark", "flag"]
         if parts[0] == "prompt-agents":
             icons = ["compass", "bot", "tools", "activity", "shield", "chat", "flag"]
+        elif parts[0] == "voice-agents":
+            icons = ["compass", "mic", "layers", "chat", "flag"]
         metadata = {
             "status": config.extra["lesson_status"].get(source, "Outline"),
             "heading": heading,
@@ -349,9 +355,9 @@ def on_page_content(html, page, **kwargs):
                 f"Expected {len(sections)} collapsible sections in {page.file.src_uri}; "
                 f"found {count}."
             )
-    if page.file.src_uri.startswith("prompt-agents/"):
+    if page.file.src_uri.startswith(("prompt-agents/", "voice-agents/")):
         route = page.file.src_uri.removeprefix("prompt-agents/")
-        if route != "index.md":
+        if page.file.src_uri not in TRACK_LANDINGS.values():
             figure = render_prompt_architecture(route)
             if route in {"04-security-and-governance/index.md", "05-user-interface/index.md"}:
                 html = re.sub(

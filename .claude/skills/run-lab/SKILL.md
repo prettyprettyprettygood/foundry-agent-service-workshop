@@ -10,9 +10,10 @@ throughout.
 
 1. **Orient.** For Setting up Foundry, open the instructions in `getting-started/03-setting-up-foundry/`.
    For a track lab, open `README.md` and `AGENTS.md` in its folder under
-   `hosted-agent-labs/` or `prompt-agent-labs/`. If there's no
-   `AGENTS.md` and the README is an outline, tell the learner the lab isn't runnable
-   yet and stop.
+   `hosted-agent-labs/`, `prompt-agent-labs/`, or `voice-agent-labs/`. Lab numbers
+   repeat across tracks, so ask which track the learner means if it isn't clear. If
+   there's no `AGENTS.md` and the README is an outline, tell the learner the lab isn't
+   runnable yet and stop.
 2. **Explain.** In five bullets or fewer, say what the lab builds, the key concept,
    and roughly how long and how much it costs (from the Cost section).
 3. **Choose.** If the lab has more than one path, ask the learner which one to take.

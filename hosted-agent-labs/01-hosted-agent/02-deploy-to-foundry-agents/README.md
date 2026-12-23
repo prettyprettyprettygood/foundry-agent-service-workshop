@@ -93,6 +93,7 @@ Hosted agents support these protocols:
 | Responses | An OpenAI Responses API request to `POST /responses` | Foundry stores the transcript. A graph with a checkpointer can use its saved state instead. | Chat assistants, multi-turn Q&A with tools, long-running background work |
 | Invocations | Any JSON we define, to `POST /invocations` | Our code | Webhooks from systems like GitHub or Stripe, classification or extraction on structured data, custom UI streams such as AG-UI, voice over WebSocket |
 | Activity | Teams and Microsoft 365 messages | Foundry, through Responses | Publishing to Teams or Microsoft 365. We don't implement it: Foundry translates between Activity and our Responses endpoint. |
+| Voice conversation engine | What a caller said, as text, from a Foundry voice agent | Our code | Letting customers talk to the agent while Foundry handles the audio. [Voice Lab 02.2](../../../voice-agent-labs/02-cascading/02-hosted-agent/) adds it to this agent. |
 
 Our shopping assistant is a chat. A customer writes "I want to return the
 daypack from order ORD-1001", the assistant checks the order and the return

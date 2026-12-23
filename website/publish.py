@@ -21,6 +21,9 @@ SMOKE_ROUTES = (
     "prompt-agents/01-prompt-agent/",
     "prompt-agents/02-tools-and-skills/02-foundry-iq/",
     "prompt-agents/03-evaluations/",
+    "voice-agents/",
+    "voice-agents/01-native-speech/",
+    "voice-agents/03-gpt-live/02-hosted-agent/",
 )
 REQUIRED_ASSETS = (
     "assets/workshop.css",
