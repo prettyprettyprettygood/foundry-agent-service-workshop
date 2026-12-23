@@ -65,6 +65,20 @@ jobs:
           uv venv --quiet --python 3.14
           uv pip install --quiet -r requirements.txt
           .venv/bin/python -m unittest discover -p "test_*.py"
+      - name: Test the voice labs
+        # Lab 02.2's test_voice.py isn't included, because its packages aren't locked. To
+        # run it, install that folder's requirements.txt, then use python -m unittest.
+        working-directory: voice-agent-labs
+        run: |
+          uv venv --quiet --python 3.14
+          uv pip install --quiet -r requirements.txt
+          .venv/bin/python -m unittest discover -s tests
+      - name: Test the voice labs' orders MCP server
+        working-directory: voice-agent-labs/01-native-speech/03-orders-specialist/orders-mcp
+        run: |
+          uv venv --quiet --python 3.12
+          uv pip install --quiet -r requirements.txt
+          .venv/bin/python -m unittest discover -p "test_*.py"
 
   node:
     runs-on: ubuntu-24.04

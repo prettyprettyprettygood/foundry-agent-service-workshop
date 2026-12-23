@@ -10,6 +10,7 @@ on:
       - "getting-started/**/*.md"
       - "hosted-agent-labs/**/*.md"
       - "prompt-agent-labs/**/*.md"
+      - "voice-agent-labs/**/*.md"
       - ".github/scripts/check_docs.py"
       - ".github/workflows/docs-check.yml"
   schedule:

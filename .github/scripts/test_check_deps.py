@@ -132,6 +132,7 @@ class CheckDepsTest(unittest.TestCase):
             "getting-started/01-prerequisites/README.md",
             "hosted-agent-labs/06/README.md",
             "prompt-agent-labs/README.md",
+            "voice-agent-labs/README.md",
         ):
             with self.subTest(path=path):
                 findings = self.scan({path: lesson, "docs/notes.md": "npm install\n"})
