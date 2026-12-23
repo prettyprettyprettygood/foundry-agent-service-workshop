@@ -226,7 +226,7 @@ loading.
 
 Run this from the **repository root**. The command reads the Foundry project
 ID and model deployment created in Lab 00.3 from the `setup-foundry` azd
-environment. It generates a random four-digit ID, uses it to name your agent,
+environment. It generates a random six-digit ID, uses it to name your agent,
 and stores it in the root azd environment for later labs. If two learners
 happen to get the same ID, run the command again to generate another one.
 
@@ -241,7 +241,7 @@ Continue with the configuration check below.
 === "macOS / Linux (bash)"
 
     ```bash
-    LAB_ID=$(python3 -c 'import secrets; print(secrets.randbelow(9000) + 1000)')
+    LAB_ID=$(python3 -c 'import secrets; print(secrets.randbelow(900_000) + 100_000)')
     project_id=$(azd env get-value AZURE_AI_PROJECT_ID --cwd setup-foundry)
     model=$(azd env get-value FOUNDRY_MODEL --cwd setup-foundry)
     azd ai agent init \
@@ -255,7 +255,7 @@ Continue with the configuration check below.
 === "Windows (PowerShell)"
 
     ```powershell
-    $LAB_ID = Get-Random -Minimum 1000 -Maximum 10000
+    $LAB_ID = Get-Random -Minimum 100000 -Maximum 1000000
     $projectId = azd env get-value AZURE_AI_PROJECT_ID --cwd setup-foundry
     $model = azd env get-value FOUNDRY_MODEL --cwd setup-foundry
     azd ai agent init `
