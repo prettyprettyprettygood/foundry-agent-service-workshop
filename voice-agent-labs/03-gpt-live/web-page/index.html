@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Street Archive voice assistant</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="page.css">
+    <script type="module" src="call.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Street Archive voice assistant</h1>
+        <p>GPT-Live talks with you. When it has to look something up, it hands the question to your agent.</p>
+      </header>
+
+      <section class="controls" aria-label="Your call">
+        <fieldset id="agents">
+          <legend>Who looks things up?</legend>
+          <label>
+            <input type="radio" name="agent" value="prompt" disabled>
+            <span><b>Prompt agent</b> <small>Foundry passes the question on.</small></span>
+          </label>
+          <label>
+            <input type="radio" name="agent" value="hosted" disabled>
+            <span><b>Hosted agent</b> <small>This app passes the question on.</small></span>
+          </label>
+        </fieldset>
+        <div class="buttons">
+          <button id="call" type="button" aria-disabled="true">Call</button>
+          <button id="mute" type="button" class="quiet" hidden>Mute</button>
+          <p><span id="status" role="status">Looking for your voice agents…</span> <span id="clock"></span></p>
+        </div>
+        <p id="problem" role="alert" hidden></p>
+      </section>
+
+      <div class="columns">
+        <section aria-labelledby="conversation-title">
+          <h2 id="conversation-title">Conversation</h2>
+          <div id="conversation" class="log" role="group" aria-labelledby="conversation-title" tabindex="0"></div>
+        </section>
+        <section aria-labelledby="handoffs-title">
+          <h2 id="handoffs-title">Handoffs to your agent</h2>
+          <div id="handoffs" class="log" role="group" aria-labelledby="handoffs-title" tabindex="0"></div>
+        </section>
+      </div>
+    </main>
+
+    <template id="handoff">
+      <article>
+        <h3></h3>
+        <p class="state">Working…</p>
+        <dl>
+          <div class="sent" hidden><dt>What this app sent</dt><dd></dd></div>
+          <div class="tool" hidden><dt>Tools your agent called</dt><dd></dd></div>
+          <div class="answer" hidden><dt>What your agent answered</dt><dd></dd></div>
+          <div class="error" hidden><dt>What went wrong</dt><dd></dd></div>
+        </dl>
+      </article>
+    </template>
+  </body>
+</html>
