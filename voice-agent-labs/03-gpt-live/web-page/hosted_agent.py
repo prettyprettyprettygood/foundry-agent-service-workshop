@@ -87,6 +87,8 @@ class HostedAgent:
         if not line or (line is not self.said[-1] and start - line.end > PAUSE):
             line = Line(speaker, start, end)
             self.said.append(line)
+        if line.text.endswith((".", "!", "?")) and text[:1].isalnum():
+            text = f" {text}"  # A new sentence, such as after "Let me check.", has no space.
         line.text += text
         line.end = end
         if speaker == "Caller":

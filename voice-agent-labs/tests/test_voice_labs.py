@@ -449,6 +449,32 @@ class CallTests(unittest.TestCase):
         self.assertTrue(self.call.turn.failed)
         self.assertIsNone(self.call.turn.answer)
 
+    HANG_UP = {"type": "system_tool", "name": "end_conversation"}
+
+    def test_a_silent_hang_up_replies_to_the_goodbye_without_a_time(self) -> None:
+        self.replay(
+            (10.5, started("r1")),
+            (10.6, {"type": "response.output_item.done", "item": self.HANG_UP}),
+            (10.7, done(self.HANG_UP)),
+        )
+        self.assertTrue(self.call.running)  # Not over until the service hangs up
+        self.replay((13.0, {"type": "session.end_conversation.completed"}))
+        self.assertFalse(self.call.running)
+        self.assertTrue(self.call.turn.replied)
+        self.assertIsNone(self.call.turn.answer)
+
+    def test_a_goodbye_waits_for_the_hang_up_but_still_counts_if_the_line_drops(self) -> None:
+        self.replay(
+            (10.5, started("r1")),
+            (10.8, sound("r1", 2.0)),
+            (11.0, {"type": "response.output_item.done", "item": self.HANG_UP}),
+            (11.1, done(self.HANG_UP)),
+        )
+        self.call.ended = True
+        turn = asyncio.run(self.call.finish_turn(limit=0.1))
+        self.assertAlmostEqual(turn.answer, 10.8)
+        self.assertFalse(turn.hung_up)
+
 
 if __name__ == "__main__":
     unittest.main()

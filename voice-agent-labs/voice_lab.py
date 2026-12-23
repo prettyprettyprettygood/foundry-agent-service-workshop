@@ -28,6 +28,13 @@ PROJECT_ID = re.compile(
     r"/projects/(?P<project>[^/]+)/?",
     re.IGNORECASE,
 )
+# A text model writes words or calls a tool in one reply, not both. Asked to say goodbye
+# and then hang up, it often says goodbye and keeps the line open. This description, and an
+# instruction to call end_conversation without writing anything, make it hang up every time.
+TEXT_MODEL_HANG_UP = (
+    "End the conversation when the caller says goodbye or confirms they're finished. "
+    "Say a brief farewell."
+)
 
 
 @cache

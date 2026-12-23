@@ -224,8 +224,9 @@ should the app send next: only the correction, or more?
 **Check:** One card says `Stopped after …, before it was done.`, and a new one appears. You
 hear about the Archive Cotton Crew Tee, which is order 1003.
 
-If you hear about the hiking boots first, you were too late. Hang up, call again, and
-correct yourself sooner.
+If the first card says `Done`, you were too late: your agent had already answered. GPT-Live
+still tells you only about order 1003. To see a card stop, hang up, call again, and correct
+yourself right after you've said the number.
 
 Now read **What this app sent** on the new card. It has your question and your correction.
 The app continues from the last answer that your agent finished. Without the question,

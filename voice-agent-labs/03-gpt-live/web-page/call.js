@@ -90,10 +90,13 @@ class Call {
       name.textContent = speaker === "Caller" ? "You" : speaker;
       paragraph.append(name, " ");
       paragraph.className = speaker.toLowerCase();
-      line = this.latest = this.lines[speaker] = { paragraph };
+      line = this.latest = this.lines[speaker] = { paragraph, text: "" };
       find("conversation").append(paragraph);
     }
+    // A new sentence, such as after "Let me check.", arrives without a space.
+    if (/[.!?]$/.test(line.text) && /^\w/.test(text)) text = ` ${text}`;
     line.paragraph.append(text);
+    line.text += text;
     line.end = end;
     showNewest("conversation");
   }
@@ -140,7 +143,8 @@ class Handoff {
     const time = `${((performance.now() - this.startedAt) / 1000).toFixed(1)} s`;
     if (type === "answer") this.answerAt ??= time;
     if (type === "done") this.done = status;
-    if (error) this.fill("error", error);
+    // A stopped handoff has a reason too, such as no_pending_input, but nothing went wrong.
+    if (error && status !== "cancelled") this.fill("error", error);
     else if (type === "tool") this.fill("tool", `${name}\n`);
     else if (type !== "done") this.fill(type, text);
 

@@ -143,9 +143,10 @@ comparison if it fills the screen:
 
 Three of the new rules exist because this is a call:
 
-- **Say a few words before a lookup**, so the line doesn't go quiet.
-- **Name the two places that have the most, then offer the rest.** Five stores in a row
-  are too many to remember.
+- **Say a few words before the first lookup, and only once**, so the line doesn't go
+  quiet. Words before every lookup would make the caller wait for each sentence.
+- **Give the counts at the two places that have the most, then offer the rest.** Five
+  stores in a row are too many to remember.
 - **Turn cents into dollars.** The tool returns `3800`, and nobody wants to hear that.
 
 Save the new version:
@@ -203,8 +204,13 @@ Waited:  noticed you'd finished 0.5 s, first sound 0.9 s, answer 2.6 s
 
 - The agent finds 33 units online and 11 in New York, and says thirty-eight dollars.
 - The last day to return the scarf is January 31, 2027.
-- For Florida, the agent says that the store's policies don't cover it. They only mention
-  California, New York, and Texas.
+- For Florida, the agent says that the policies don't give a Florida rule, and it doesn't
+  make one up.
+- Each answer starts with one short phrase, such as "Let me check," and nothing more
+  until the answer.
+
+Read the query in each `Tool:` line too. The model writes it, so it can change what the
+caller said. In one test run, "an unused scarf" became "a used scarf".
 
 Now call the agent in the playground and ask about the tee yourself. Talk over the answer,
 then ask, "Can you put one aside for me?" It can't, and it says so.

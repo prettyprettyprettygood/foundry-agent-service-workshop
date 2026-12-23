@@ -247,14 +247,21 @@ to the lookup that's already running?
 3. While GPT-Live tells you about the large one, talk over it: "Great, that's all I
    needed."
 
-**Check:** The first card says `Stopped after …, before it was done.`, and a second one
-appears. You hear about size large: 41 online and 7 in Texas. When you talk over the
-answer, GPT-Live stops.
+**Check:** You hear about size large, not small: 41 online and 7 in Texas. When you talk
+over the answer, GPT-Live stops. Then read the cards. What they show depends on how soon
+you changed your mind:
 
-If the first card already says `Done`, ask about another size and change your mind sooner.
+| When you said "make that a large" | What the cards show |
+| --- | --- |
+| Within about a second | One card, for size large. GPT-Live waited until you'd finished. |
+| Later | A card for size small and one for size large. Both say `Done`, even if the small one was still `Working…` when you changed your mind. GPT-Live tells you only about the large one. |
 
-In step 2, your new request replaced the old one. In step 3, you only stopped the speech.
-Had your agent still been working, it would have carried on. Two things follow from that:
+You may also see a short extra card that says `Stopped after …, before it was done.`
+GPT-Live started it, but there was nothing new to ask.
+
+In step 2, your new request replaced the old one's answer, but not its work: the lookup for
+size small ran to the end, and nobody heard it. In step 3, you only stopped the speech. Had
+your agent still been working, it would have carried on. Two things follow from that:
 
 - **A finished card doesn't mean that the caller heard the answer.** They may have talked
   over it.

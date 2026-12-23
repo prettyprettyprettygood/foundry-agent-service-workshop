@@ -89,7 +89,10 @@ def interrupted(self, event: UserBargeIn) -> None:
 
 The voice service reports how much of the answer was played, and only that part goes into
 the conversation. Otherwise, the agent would think that it had already told the caller the
-price.
+price. That's not quite enough on its own: in testing, the model sometimes still said "I
+was saying that you paid sixty-nine dollars", because it had the price from the tool. So
+the spoken instructions in `main.py` also say that an answer that stops in the middle was
+cut off.
 
 **Let a running tool finish.** Speech can stop at any time. A tool that stops halfway
 could leave something half done:
@@ -495,8 +498,9 @@ Your voice agent can't take calls after this. To call it again, repeat steps 3 a
     azd ai agent endpoint show $agentName --output json
     ```
 
-**Check:** The reply names the Trail Daypack. The last command's output no longer has an
-address for `voice_conversation_engine`.
+**Check:** The reply names the Trail Daypack, or asks you to confirm the order number
+first, as the chat version from Lab 01.2 may do. The last command's output no longer has
+an address for `voice_conversation_engine`.
 
 ## What you learned
 

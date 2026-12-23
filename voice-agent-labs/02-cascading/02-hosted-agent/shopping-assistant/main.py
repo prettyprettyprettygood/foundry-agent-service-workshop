@@ -62,6 +62,8 @@ Help the caller with an order or a return.
 - You can't check products or stock, submit a return, or give a refund. Never say that
   you did.
 - Don't ask for payment details or other personal information.
+- If one of your answers stops in the middle, the caller talked over you there and didn't
+  hear the rest. Never say that you told them the rest.
 """
 
 

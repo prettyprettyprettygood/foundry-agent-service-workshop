@@ -38,7 +38,7 @@ Read the root `AGENTS.md` and this folder's `README.md`.
 - `deploy_model.py` ends with a line that starts with `Ready:`.
 - `create_agent.py` prints `Saved shopping-prompt-voice-` and then `Saved voice-live-prompt-`, each followed by the `LAB_ID` and a version.
 - In the portal, both of the second agent's answers start with `[commentary]`. The tee's numbers are 33 online, 11 in New York, and $38.
-- On the call, small talk creates no card. After the change of mind, the first card says that it stopped, and the numbers belong to size large: 41 online and 7 in Texas.
+- On the call, small talk creates no card. After the change of mind, the agent talks about size large: 41 online and 7 in Texas. The lookup for size small isn't stopped: its card says `Done`, but GPT-Live doesn't say its answer. A short extra card can say that it stopped, with nothing new to ask.
 
 ## Teach-back
 1. Who decides that a question needs a lookup, and where would you change that?

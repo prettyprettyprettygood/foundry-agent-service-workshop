@@ -33,7 +33,9 @@ def main() -> None:
         definition.instructions = (FOLDER / "spoken.txt").read_text(encoding="utf-8")
         definition.greeting = VoiceAgentTemplateGreetingConfig(text=GREETING)
         definition.audio.input.transcription.phrase_list = STORE_WORDS
-        definition.tools = [VoiceAgentEndConversationSystemTool()]  # Lets the agent hang up
+        definition.tools = [  # Lets the agent hang up
+            VoiceAgentEndConversationSystemTool(description=voice_lab.TEXT_MODEL_HANG_UP)
+        ]
         definition.interim_response = None  # Undoes the next step if you come back to this one.
         voice_lab.save(project, agent_name, definition)
 

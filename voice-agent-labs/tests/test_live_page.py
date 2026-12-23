@@ -90,6 +90,17 @@ class HandOffTests(unittest.IsolatedAsyncioTestCase):
         self.agent.heard("Caller", " zero one?", 2700, 3400)
         self.assertEqual(self.agent.request(), "Caller: What's in order one zero zero one?")
 
+    async def test_a_new_sentence_gets_its_space(self) -> None:
+        self.agent.heard("Assistant", "Let me check that order.", 1000, 2000)
+        self.agent.heard("Assistant", "You bought a daypack.", 2100, 3000)
+        self.agent.heard("Assistant", " It's green.", 3000, 3500)
+        self.agent.heard("Caller", "Thanks.", 4000, 4500)
+        self.assertEqual(
+            self.agent.request(),
+            "Assistant: Let me check that order. You bought a daypack. It's green.\n"
+            "Caller: Thanks.",
+        )
+
     async def test_a_hand_off_waits_for_words_that_arrive_after_it(self) -> None:
         self.replies = [Reply("It was a daypack.")]
         self.agent.hand_off("d1")

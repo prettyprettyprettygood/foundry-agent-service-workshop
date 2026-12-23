@@ -194,6 +194,15 @@ which tells speech to text which names to expect.
 - The agent repeats "one, zero, zero, two" and the reason, and asks whether that's right.
 - Nothing sounds like an email. After "Yes, that's right," it says what to send and where.
 - The reply to the second question is shorter than before.
+- After "Bye!", the script prints `Agent:   (nothing)` and then `Hung up: the agent ended
+  the call`.
+
+Why does it hang up without a word? A text model either writes words or calls a tool in
+one reply, never both. When it was told to say goodbye and then hang up, it often said
+goodbye and left the line open, and an open line keeps costing money. So `spoken.txt` tells
+it to hang up without writing anything, and the `end_conversation` tool's description says
+when to use it. The caller has already said goodbye. A speech model, as in Option 1, can
+say goodbye and hang up in the same reply.
 
 Call it in the playground too. Read out a wrong order number, and correct it when the
 agent repeats it.
@@ -284,8 +293,8 @@ answer?
 - Each lookup has a `Tool:` line. The agent finds 33 units online and 11 in New York, and
   says thirty-eight dollars.
 - The last day to return the scarf is January 31, 2027.
-- For Florida, the agent says that the store's policies don't cover it. They only mention
-  California, New York, and Texas.
+- For Florida, the agent says that the policies don't give a Florida rule, and it doesn't
+  make one up.
 - **First sound** and **answer** are now apart. The first sound is the short phrase, and
   the answer comes once the tools are done.
 

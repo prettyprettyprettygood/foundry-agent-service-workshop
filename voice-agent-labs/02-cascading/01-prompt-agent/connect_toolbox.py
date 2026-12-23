@@ -32,7 +32,7 @@ def main() -> None:
             VoiceAgentToolboxTool(
                 toolbox_name=toolbox.name, toolbox_version=toolbox.default_version
             ),
-            VoiceAgentEndConversationSystemTool(),
+            VoiceAgentEndConversationSystemTool(description=voice_lab.TEXT_MODEL_HANG_UP),
         ]
         # Fixed phrases, so nothing has to write them while the caller waits.
         definition.interim_response = VoiceAgentStaticInterimResponseConfig(

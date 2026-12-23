@@ -83,15 +83,22 @@ class Turn:
     filler: str | None = None  # The ID of the last speech that wasn't the answer
     noticed_early: bool = False
     failed: bool = False
+    hung_up: bool = False
     replies: set[str] = field(default_factory=set)
     heard: str = ""
     said: str = ""
+    said_in: str | None = None  # The ID of the speech that the last words belong to
     steps: list[str] = field(default_factory=list)
 
     def not_answered(self) -> None:
         """Everything said so far was a filler, like "Let me check," and not the answer."""
         self.answer = None
         self.filler = self.saying
+
+    @property
+    def replied(self) -> bool:
+        # A text model can hang up without a word, and that's a reply to "Bye!" too.
+        return bool(self.answer or self.hung_up)
 
 
 class Call:
@@ -181,6 +188,9 @@ class Call:
                 if turn.saying != turn.filler:
                     turn.answer = turn.answer or heard_at
             case "response.output_audio_transcript.delta" if event["response_id"] in turn.replies:
+                if event.get("item_id") != turn.said_in:
+                    turn.said += " "  # A filler and the answer are separate items.
+                    turn.said_in = event.get("item_id")
                 turn.said += event["delta"]
             case "response.done":
                 self.running.discard("reply")
@@ -204,6 +214,14 @@ class Call:
                 took = now - self.tools.pop(item["id"], now)
                 result = "failed" if item.get("error") else f"{took:.1f} s"
                 turn.steps.append(f"Tool:    {item.get('name')} {item.get('arguments')} ({result})")
+            case "response.output_item.done" if item.get("name") == "end_conversation":
+                self.running.add("hang-up")  # The service hangs up after the goodbye plays.
+            case "session.end_conversation.completed":
+                self.running.discard("hang-up")
+                turn.hung_up = True
+            case "session.end_conversation.cancelled":
+                self.running.discard("hang-up")
+                turn.steps.append("Hang-up: cancelled, so the call stays open")
             case "session.handoff.started":
                 self.running.add("handoff")
             case "session.handoff.completed":
@@ -231,10 +249,10 @@ class Call:
             if interrupt and turn.first and monotonic() > turn.first + 1.5:
                 return turn
             quiet_since = max(self.last_event, self.playing_until)
-            over = (turn.answer or turn.failed) and not self.running
+            over = (turn.replied or turn.failed) and not self.running
             if over and monotonic() > quiet_since + 1.5:
                 return turn
-        if self.running:
+        if self.running - {"hang-up"}:
             turn.not_answered()  # Time ran out, or the call ended in the middle of something.
         return turn
 
@@ -250,6 +268,8 @@ def show(turn: Turn) -> None:
     for step in turn.steps:
         print(step)
     print(f"Agent:   {' '.join(turn.said.split()) or '(nothing)'}")
+    if turn.hung_up:
+        print("Hung up: the agent ended the call")
     if turn.noticed_early:
         print("Note:    the agent took a pause for the end of your question")
 
@@ -319,11 +339,12 @@ async def run(args: argparse.Namespace) -> bool:
         for number in range(1, args.repeat + 1):
             print(f"\nCalling {agent}" + (f", call {number} of {args.repeat}" * (args.repeat > 1)))
             turns += await call(project, agent, questions, args.interrupt)
-    answered = [turn for turn in turns if turn.answer]
-    if len(answered) > 1:
+    answered = [turn for turn in turns if turn.replied]
+    timed = [turn for turn in answered if turn.answer]
+    if len(timed) > 1:
         print()
-        summarize("First sound:", [turn.first - turn.asked for turn in answered])
-        summarize("Answer:     ", [turn.answer - turn.asked for turn in answered])
+        summarize("First sound:", [turn.first - turn.asked for turn in timed])
+        summarize("Answer:     ", [turn.answer - turn.asked for turn in timed])
     asked = len(questions) * args.repeat
     print(f"\nRESULT: {len(answered)} of {asked} questions answered")
     return len(answered) == asked
