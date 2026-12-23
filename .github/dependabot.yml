@@ -49,6 +49,7 @@ updates:
     directories:
       - /setup-foundry/inventory-api
       - /setup-foundry/inventory-mcp
+      - /voice-agent-labs/01-native-speech/03-orders-specialist/orders-mcp
     schedule:
       interval: weekly
     cooldown:

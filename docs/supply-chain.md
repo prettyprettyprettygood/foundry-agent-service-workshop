@@ -55,7 +55,8 @@ new `requirements.in` holds the short list you edit:
 
 To lock a folder for the first time, rename its `requirements.txt` to
 `requirements.in`. Then run this in the folder. Use the Python version the lab
-uses, which is 3.14 today. You need uv 0.9.17 or later.
+uses, which is 3.14 today. The voice labs' `orders-mcp` server is the exception: use
+3.12, like its container image. You need uv 0.9.17 or later.
 
 ```bash
 out=$(uv pip compile requirements.in -o requirements.txt --universal --python-version 3.14 \

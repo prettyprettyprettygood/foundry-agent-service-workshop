@@ -5,7 +5,7 @@
 #   setup-foundry/inventory-mcp/.venv/bin/ruff check --config .github/ruff.toml .
 target-version = "py314"
 extend-exclude = ["website"]
-per-file-target-version = { "setup-foundry/inventory-mcp/**" = "py311" }
+per-file-target-version = { "setup-foundry/inventory-mcp/**" = "py311", "voice-agent-labs/01-native-speech/03-orders-specialist/orders-mcp/**" = "py312" }
 
 [lint]
 select = ["E4", "E7", "E9", "F", "S"]
@@ -18,8 +18,9 @@ ignore = ["S603", "S607"]
 "**/test_*.py" = ["S101", "S105", "S106", "S108"]
 "**/tests/**" = ["S101", "S105", "S106", "S108"]
 "**/conftest.py" = ["S101"]
-# The server runs in a container, so it has to listen on all interfaces.
+# These servers run in a container, so they have to listen on all interfaces.
 "setup-foundry/inventory-mcp/launch.py" = ["S104"]
+"voice-agent-labs/01-native-speech/03-orders-specialist/orders-mcp/server.py" = ["S104"]
 # Findings that were already here when this check started. Fix the file, then delete
 # its line: make sure urlopen only gets https URLs (S310), choose a timeout for the
 # Lab 06 streaming client (S113), and remove the unused import (F401).
