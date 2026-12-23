@@ -405,6 +405,9 @@ agent ask for your confirmation?
 - It asks before it prepares the return. Afterwards, it says that this is only a preview
   and that no refund was issued.
 
+End the call yourself when you're done. This agent can't hang up, because your code has
+no tool for that, and an open call keeps costing money.
+
 If the call doesn't start, repeat the last command of step 5. Without an address for
 `voice_conversation_engine`, your agent can't take calls.
 

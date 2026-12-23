@@ -59,6 +59,7 @@ Read the root `AGENTS.md` and this folder's `README.md`.
 | `the agent definition declares multiple protocols` | Add `--protocol responses` to `azd ai agent invoke --local`. Calls to the deployed agent don't need it. |
 | `preview feature "agents.voice" is disabled` | The azd extension is too old. See the [prerequisites](../../../getting-started/01-prerequisites/). |
 | Chats work, but every call fails | Check for `voice_conversation_engine` in step 5's last output. If it's there, the region might not support this route yet. |
+| The call stays open after the caller says goodbye | Expected. The code has no tool to end a call, so the learner ends it in the playground. |
 | Every answer on a call is an apology, and the log says that `none` or `reasoning.effort` isn't supported | The learner's model isn't `gpt-6-luna`. In `main.py`, use the lowest effort that it accepts, or delete the setting if it never reasons. |
 | Tool spans are missing | The agent's identity needs **Monitoring Metrics Publisher**. Hosted agent Lab 02.1 explains it. Ask before assigning a role. |
 

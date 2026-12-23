@@ -33,6 +33,7 @@ Read the root `AGENTS.md` and this folder's `README.md`.
 ## Verify
 - Each script prints `Saved voice-prompt-` followed by the `LAB_ID`, with a higher version each time.
 - After step 4, the agent repeats the order number, and no reply contains `To:`, `Subject:`, or `Body:`.
+- After "Bye!", the script prints `Agent:   (nothing)` and then `Hung up: the agent ended the call`. A text model hangs up without a word.
 - After step 5, `get_stock` is called with `SA-0001-INK-M`. The reply matches the result: 33 online, 11 in New York, thirty-eight dollars. The return deadline is January 31, 2027, and the Florida reply doesn't invent a rule.
 - `RESULT: 3 of 3 questions answered` only means that each question got a reply, so check the content yourself.
 
@@ -53,6 +54,7 @@ Read the root `AGENTS.md` and this folder's `README.md`.
 |---|---|
 | `There's no agent named …` | Names are case-sensitive. Copy the name from **Build** > **Agents**. |
 | `… isn't a prompt agent.` | It's a hosted or voice agent. Use Lab 02.2 for a hosted agent. |
+| After "Bye!", the agent says goodbye and the call stays open | The agent runs an older version. Run `use_spoken_prompt.py` again, or `connect_toolbox.py` after step 5; both set the `end_conversation` description. Don't tell the model to say goodbye first: a text model then doesn't call the tool. |
 | The `Tool:` lines are missing after step 5 | Check that the call used the latest version, then run `connect_toolbox.py` again. |
 | Every reply starts slowly, even without tools | The model may think before it answers. A voice agent has no setting for that. Try another text model, or compare with Lab 02.2. |
 | The first call to a new agent doesn't start within a minute | Run it again once. |

@@ -34,8 +34,8 @@ Read the root `AGENTS.md` and this folder's `README.md`.
 ## Verify
 - `deploy_model.py` ends with a line that starts with `Ready:`.
 - `create_agent.py` prints `Saved voice-live-hosted-`, followed by the `LAB_ID` and a version.
-- For order 1001, the answer names the Trail Daypack and sixty-nine dollars, and the card lists `lookup_order`.
-- After the correction, the first card says that it stopped, and the answer is about order 1003, the Archive Cotton Crew Tee.
+- For order 1001, the answer names the Trail Daypack and sixty-nine dollars, and the card lists `lookup_order`. Asked about a return, the agent says that 23 days are left.
+- After the correction, the answer is about order 1003, the Archive Cotton Crew Tee. The first card says that it stopped if the correction came within about a second; later, it says `Done` because the agent had already answered.
 - The agent asks before it prepares a return, calls the result a preview, and never says that a refund was issued.
 
 ## Teach-back
