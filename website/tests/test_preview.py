@@ -1877,21 +1877,21 @@ class PreviewAcceptance(unittest.TestCase):
         for role in ("Business experts", "Application and AI developers", "Platform, security"):
             expect(roles).to_contain_text(role)
         comparison = compare.get_by_role("article")
+        expect(comparison).to_have_count(3)
         expect(comparison.nth(0)).to_contain_text("Foundry portal")
         expect(comparison.nth(1)).to_contain_text("LangGraph")
-        for width, same_row in ((1440, True), (320, False)):
+        expect(comparison.nth(2)).to_contain_text("In Foundry: voice agents")
+        for width, rows in ((1440, [0, 0, 0]), (1024, [0, 0, 1]), (320, [0, 1, 2])):
             with self.subTest(guide_width=width):
                 self.page.set_viewport_size({"width": width, "height": 1000})
-                self.assertEqual(
-                    comparison.evaluate_all("cards => cards[0].offsetTop === cards[1].offsetTop"),
-                    same_row,
-                )
+                tops = comparison.evaluate_all("cards => cards.map(card => card.offsetTop)")
+                self.assertEqual([sorted(set(tops)).index(top) for top in tops], rows)
                 self.assertLessEqual(
                     self.page.evaluate("document.documentElement.scrollWidth"), width
                 )
-        expect(compare.get_by_role("link", name="Explore voice experiences")).to_have_attribute(
-            "href", "../voice-agents/"
-        )
+        expect(
+            self.page.get_by_role("link", name="Explore the voice agent labs")
+        ).to_have_attribute("href", "../voice-agents/")
         expect(
             self.page.get_by_role("link", name="Explore the configured-agent labs")
         ).to_have_attribute("href", "../prompt-agents/")

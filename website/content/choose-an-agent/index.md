@@ -12,11 +12,13 @@ secondary_href: "#workshop-paths"
 
 <section class="landing-section agent-guide" id="compare-options">
 
-<h2>Who should control the agent's steps?</h2>
+<h2>How much should Foundry run for you?</h2>
 
 <p>Start with the work. If a form or fixed rules do the job reliably, use those.
 When the next step depends on what the agent finds, decide who controls which
-tools it calls, what inputs it sends, and when a person needs to step in.</p>
+tools it calls, what inputs it sends, and when a person needs to step in. If people
+will talk to the agent instead of typing, a voice agent runs the conversation, on its
+own or in front of one of the other two.</p>
 
 <div class="agent-guide-grid">
 <article class="agent-guide-card" data-tone="accent">
@@ -61,13 +63,29 @@ tools it calls, what inputs it sends, and when a person needs to step in.</p>
   <p>Foundry still runs the container and provides a managed endpoint, scaling, and identity.</p>
   <div class="agent-guide-example"><p class="agent-guide-label">Example: procurement</p><p>The engineering team already built a purchasing agent in LangGraph. They deploy it unchanged, keep their routing rules for exceptions, and let a buyer correct a purchase order before it's submitted.</p></div>
 </article>
-</div>
 
-<aside class="agent-guide-voice" data-tone="positive">
-  <span class="challenge-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#mic"/></svg></span>
-  <div><h3>When speaking works better</h3><p>A voice agent handles real-time conversations with one speech model, or in front of a prompt agent or hosted agent that you already have. In field operations, for example, a technician could ask for a checklist hands-free.</p></div>
-  <a href="../voice-agents/">Explore voice experiences <span aria-hidden="true">&rarr;</span></a>
-</aside>
+<article class="agent-guide-card" data-tone="positive">
+  <div class="agent-guide-card-header">
+    <span class="challenge-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#mic"/></svg></span>
+    <div><p class="agent-guide-label">Foundry manages the conversation</p><h3>Voice agents</h3><p>In Foundry: voice agents</p></div>
+  </div>
+  <p>Choose this when people talk to the agent instead of typing, and the answer has to come back as speech while they wait on the line.</p>
+  <div class="agent-guide-review">
+    <p class="agent-guide-label">How you build it</p>
+    <p class="agent-guide-flow"><strong>Foundry portal</strong><strong>SDK or REST API</strong><strong>azd</strong></p>
+    <p>Use one speech model, or give a prompt agent or hosted agent that you already have a voice.</p>
+  </div>
+  <h4>What Foundry handles on a call</h4>
+  <ul>
+    <li>Hearing when the caller is done, and stopping when they interrupt</li>
+    <li>Speech in and out, with the model and voice that you choose</li>
+    <li>MCP tools, Foundry IQ, a greeting, and hanging up, in one saved version</li>
+    <li>Phone numbers through Teams Phone or Twilio</li>
+  </ul>
+  <p>With GPT-Live (preview), the agent keeps talking while another agent does the work.</p>
+  <div class="agent-guide-example"><p class="agent-guide-label">Example: field operations</p><p>A technician on a ladder asks for the next step of a checklist and hears it, without putting down the tools.</p></div>
+</article>
+</div>
 
 </section>
 
@@ -85,15 +103,17 @@ tools it calls, what inputs it sends, and when a person needs to step in.</p>
 
 <section class="landing-section getting-ready" id="workshop-paths" markdown="1">
 
-## Try the same use case two ways
+## Try the same use case three ways
 
 The labs use a Shopping Assistant for a fictional retailer so you can compare
-the build paths without changing the business problem. The
-[voice labs](../voice-agents/index.md) then let customers talk to either one.
+the build paths without changing the business problem. In the voice labs, customers
+talk to it through one speech model, or through the agent that you built in one of the
+other two paths.
 
 <div class="agent-guide-actions" markdown="0">
   <a class="primary-action" href="../prompt-agents/">Explore the configured-agent labs <span aria-hidden="true">&rarr;</span></a>
   <a class="secondary-action" href="../hosted-agents/">Explore the custom-code agent labs <span aria-hidden="true">&rarr;</span></a>
+  <a class="secondary-action" href="../voice-agents/">Explore the voice agent labs <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 [Read the Foundry Agent Service product guide](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
